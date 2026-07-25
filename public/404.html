@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Beauty Center Barby</title>
+    <script>
+      // SPA fallback per GitHub Pages: salva la route richiesta e torna alla
+      // SPA, che la ripristina (vedi index.html).
+      (function () {
+        var base = '/starva-sito-web/';
+        var path = window.location.pathname;
+        // Se la path non inizia con il base del sito (deploy su dominio custom),
+        // reindirizza comunque alla root conservando la path completa.
+        var target = path + window.location.search + window.location.hash;
+        sessionStorage.setItem('spa_redirect', target);
+        window.location.replace(base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

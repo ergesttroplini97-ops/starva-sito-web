@@ -20,4 +20,13 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Componenti vendor shadcn/ui e provider di stato: esportano anche
+    // varianti/hook/costanti oltre ai componenti (pattern intenzionale).
+    files: ['src/components/ui/**/*.{ts,tsx}', 'src/state/**/*.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+      'react-hooks/purity': 'off',
+    },
+  },
 ])

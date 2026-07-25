@@ -38,20 +38,26 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // Custom theme colors
-        void: {
-          black: '#050508',
-          dark: '#0A0A0F',
-        },
-        neon: {
-          cyan: '#00D4FF',
-          blue: '#4D9FFF',
-          soft: '#9DC4FF',
-        },
+        // Design system unico — New Beauty Center Barby (docs/DESIGN_PLAN.md §2)
+        cream: '#FAF8F5',
+        creamDeep: '#F4EFE9',
+        blush: '#F6E9E4',
+        blushDeep: '#D8AFA0',
+        charcoal: '#232323',
+        warmGray: '#6E6660',
+        gold: '#D4AF37',
+        goldDeep: '#9A7B1E',
+        goldTint: '#F4E8C3',
+        ink: '#1A1A1A',
+        success: '#2F7D5B',
+        warn: '#B7791F',
+        danger: '#B23A3A',
+        sage: '#9DB5A0',
       },
       fontFamily: {
-        display: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['JetBrains Mono', 'SF Mono', 'Monaco', 'monospace'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', '"SF Mono"', 'Monaco', 'monospace'],
       },
       borderRadius: {
         xl: "calc(var(--radius) + 4px)",
@@ -62,8 +68,9 @@ module.exports = {
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        glow: "0 0 20px rgba(0, 212, 255, 0.3)",
-        'glow-lg': "0 0 40px rgba(0, 212, 255, 0.4)",
+        card: "0 2px 12px rgba(35,35,35,.06), 0 8px 32px rgba(35,35,35,.06)",
+        lift: "0 4px 16px rgba(35,35,35,.08), 0 16px 48px rgba(35,35,35,.10)",
+        gold: "0 6px 24px rgba(212,175,55,.35)",
       },
       keyframes: {
         "accordion-down": {
@@ -78,45 +85,22 @@ module.exports = {
           "0%,70%,100%": { opacity: "1" },
           "20%,50%": { opacity: "0" },
         },
-        "marquee": {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        "spin-slow": {
-          "0%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" },
-        },
-        "float": {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-        "pulse-glow": {
-          "0%, 100%": { opacity: "1", boxShadow: "0 0 20px rgba(0, 212, 255, 0.3)" },
-          "50%": { opacity: "0.8", boxShadow: "0 0 40px rgba(0, 212, 255, 0.5)" },
-        },
-        "slide-in": {
-          "0%": { transform: "translateY(-100%)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
-        },
         "fade-up": {
           "0%": { transform: "translateY(20px)", opacity: "0" },
           "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        "scale-in": {
+          "0%": { transform: "scale(0.4)", opacity: "0" },
+          "60%": { transform: "scale(1.08)", opacity: "1" },
+          "100%": { transform: "scale(1)", opacity: "1" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "caret-blink": "caret-blink 1.25s ease-out infinite",
-        "marquee": "marquee 20s linear infinite",
-        "spin-slow": "spin-slow 4s linear infinite",
-        "float": "float 3s ease-in-out infinite",
-        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
-        "slide-in": "slide-in 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
         "fade-up": "fade-up 0.5s ease-out",
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+        "scale-in": "scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

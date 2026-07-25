@@ -1,48 +1,61 @@
-import { useEffect } from 'react';
-import './index.css';
-import useLenis from './hooks/useLenis';
-import { siteConfig } from './config';
-import Hero from './sections/Hero';
-import AboutSection from './sections/AboutSection';
-import TourSchedule from './sections/TourSchedule';
-import ReviewsSection from './sections/ReviewsSection';
-import Footer from './sections/Footer';
+// =============================================================================
+// APP ROOT - SPA unificata (sito vetrina + app prenotazioni/gestionale)
+// =============================================================================
+// - BrowserRouter con basename = BASE_URL (compatibile GitHub Pages).
+// - Lenis/GSAP attivi SOLO nella route "/" (SiteLayout).
+// - L'area /gestionale e' protetta da un gate client-side dichiaratamente
+//   NON sicuro (src/lib/ownerAuth.ts) in attesa di Supabase Auth.
+// =============================================================================
 
-function App() {
-  // Initialize Lenis smooth scrolling
-  useLenis();
+import { BrowserRouter, Route, Routes } from 'react-router';
+import { Toaster } from 'sonner';
+import { AppStateProvider } from '@/state/AppStateContext';
+import SiteLayout from '@/layouts/SiteLayout';
+import AppLayout from '@/layouts/AppLayout';
+import OwnerLayout from '@/layouts/OwnerLayout';
+import LandingPage from '@/pages/LandingPage';
+import BookingPage from '@/pages/BookingPage';
+import PromotionsPage from '@/pages/PromotionsPage';
+import ClientAreaPage from '@/pages/ClientAreaPage';
+import LoginPage from '@/pages/LoginPage';
+import OwnerDashboardPage from '@/pages/owner/OwnerDashboardPage';
+import OwnerClientsPage from '@/pages/owner/OwnerClientsPage';
+import OwnerCalendarPage from '@/pages/owner/OwnerCalendarPage';
+import OwnerStaffPage from '@/pages/owner/OwnerStaffPage';
+import NotFoundPage from '@/pages/NotFoundPage';
 
-  useEffect(() => {
-    // Set page title from config
-    if (siteConfig.title) {
-      document.title = siteConfig.title;
-    }
+// Con base './' (dev) BASE_URL non e' un basename valido: normalizziamo a '/'.
+const rawBase = import.meta.env.BASE_URL || '/';
+const basename = rawBase.startsWith('/') ? rawBase.replace(/\/$/, '') || '/' : '/';
 
-    // Add viewport meta for better mobile experience
-    const metaViewport = document.querySelector('meta[name="viewport"]');
-    if (metaViewport) {
-      metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
-    }
-  }, []);
+const App = () => (
+  <AppStateProvider>
+    <BrowserRouter basename={basename}>
+      <Routes>
+        {/* Landing vetrina: unica route con Lenis + GSAP */}
+        <Route element={<SiteLayout />}>
+          <Route index element={<LandingPage />} />
+        </Route>
 
-  return (
-    <main className="relative w-full min-h-screen bg-[#faf8f5] overflow-x-hidden">
-      {/* Hero Section - Immersive landing */}
-      <Hero />
+        {/* Route applicative: niente Lenis/GSAP */}
+        <Route element={<AppLayout />}>
+          <Route path="/prenota" element={<BookingPage />} />
+          <Route path="/promozioni" element={<PromotionsPage />} />
+          <Route path="/area-cliente" element={<ClientAreaPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/gestionale" element={<OwnerLayout />}>
+            <Route index element={<OwnerDashboardPage />} />
+            <Route path="clienti" element={<OwnerClientsPage />} />
+            <Route path="calendario" element={<OwnerCalendarPage />} />
+            <Route path="dipendenti" element={<OwnerStaffPage />} />
+          </Route>
+        </Route>
 
-      {/* About Section - Chi Siamo */}
-      <AboutSection />
-
-      {/* Services Section - Listino Prezzi */}
-      <TourSchedule />
-
-      {/* Reviews Section - Recensioni */}
-      <ReviewsSection />
-
-      {/* Footer Section - Contatti */}
-      <Footer />
-    </main>
-  );
-}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
+    <Toaster position="bottom-center" richColors />
+  </AppStateProvider>
+);
 
 export default App;
