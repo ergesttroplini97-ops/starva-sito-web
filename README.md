@@ -29,8 +29,9 @@ cp .env.example .env.local
 # imposta VITE_OWNER_ACCESS_CODE=<il-tuo-codice> e riavvia il dev server
 ```
 
-Se la variabile non è impostata, la pagina `/login` mostra lo stato
-"non configurato". `.env.local` non va mai committato (già in `.gitignore`).
+Se la variabile non è impostata, la pagina `/login` abilita la **modalità demo**
+con dati finti in `localStorage`. `.env.local` non va mai committato (già in
+`.gitignore`).
 
 ## Route
 
@@ -49,10 +50,10 @@ Se la variabile non è impostata, la pagina `/login` mostra lo stato
 
 ## Limiti noti (v1)
 
-- **Autenticazione**: l'area `/gestionale` è protetta da un *gate client-side*
-  (`VITE_OWNER_ACCESS_CODE` + sessionStorage). **Non è autenticazione reale**:
-  il codice è ispezionabile nel bundle statico. Serve solo a non esporre
-  accidentalmente il gestionale. Nessuna password è committata nel repo.
+- **Autenticazione**: l'area `/gestionale` usa un *gate client-side*
+  (`VITE_OWNER_ACCESS_CODE` + sessionStorage) oppure, se il codice non è
+  configurato, la **modalità demo** con dati finti. **Non è autenticazione reale**:
+  serve solo per sviluppo/dimostrazione. Nessuna password è committata nel repo.
 - **Pagamenti**: nessun dato carta viene raccolto. Il flusso si chiude con la
   conferma "paghi in sede". TODO (Fase 2): acconti online con Stripe
   PaymentIntent creato da una Supabase Edge Function (mai dati carta nel client).

@@ -33,6 +33,11 @@ const LoginPage: React.FC = () => {
     }
   };
 
+  const handleDemoAccess = () => {
+    startOwnerSession();
+    navigate(from, { replace: true });
+  };
+
   return (
     <div className="relative mx-auto max-w-md px-5 pt-16">
       {/* Alone blush radiale (unico vezzo, statico) */}
@@ -53,16 +58,21 @@ const LoginPage: React.FC = () => {
         </div>
 
         {!configured ? (
-          <div className="flex items-start gap-3 rounded-xl border border-warn/30 bg-warn/10 p-4">
-            <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-warn" />
-            <div>
-              <p className="text-sm font-medium text-charcoal">Accesso non configurato</p>
-              <p className="mt-1 text-xs text-warmGray">
-                Imposta la variabile <code className="font-mono">VITE_OWNER_ACCESS_CODE</code> in un
-                file <code className="font-mono">.env.local</code> (non committato) e riavvia il
-                dev server. Vedi README.md.
-              </p>
+          <div className="space-y-4">
+            <div className="flex items-start gap-3 rounded-xl border border-warn/30 bg-warn/10 p-4">
+              <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-warn" />
+              <div>
+                <p className="text-sm font-medium text-charcoal">Modalità demo attiva</p>
+                <p className="mt-1 text-xs text-warmGray">
+                  Nessun codice configurato: puoi entrare nel gestionale con dati dimostrativi.
+                  Per un accesso reale imposta <code className="font-mono">VITE_OWNER_ACCESS_CODE</code>
+                  in <code className="font-mono">.env.local</code> o collega Supabase Auth in Fase 2.
+                </p>
+              </div>
             </div>
+            <button type="button" onClick={handleDemoAccess} className="btn-primary w-full">
+              Entra in modalità demo
+            </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
